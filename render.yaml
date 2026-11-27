@@ -1,0 +1,29 @@
+# Render Blueprint: New > Blueprint > select this repo
+services:
+  - type: web
+    name: regulaguard-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false          # paste your Neon Postgres connection string in the Render dashboard
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false          # e.g. https://regulaguard.vercel.app
+      - key: CORS_ORIGIN_REGEX
+        value: https://regulaguard.*\.vercel\.app
+      - key: AUTO_SEED
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false          # optional: free key from https://aistudio.google.com/apikey enables AI answers in the policy assistant
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest

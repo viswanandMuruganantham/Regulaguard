@@ -1,0 +1,16 @@
+# secrets
+.env
+*.env.local
+.env.production.local
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/regulaguard.db
+*.db
+*.xlsx
+# node
+node_modules/
+frontend/dist/
+.vercel
